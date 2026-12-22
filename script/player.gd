@@ -1,30 +1,42 @@
 extends CharacterBody2D
 
 
-const SPEED = 300.0
+const SPEED = 450
 const JUMP_VELOCITY = -750
 var is_diving : bool = false
 var is_bouncing: bool = false
+const bounce_velocity = 800
+const hard_bounce_velocity = 1300
+var highest_point
+
+func _ready():
+	highest_point = global_position.y
+
 
 
 func _physics_process(delta):
-	# Add the gravity.
+	camera_limit()
 	
 	
+	#gravity and bounces
 	if is_bouncing == false:
+		#gravity
 		if not is_on_floor():
 			if is_diving == true:
 				velocity.y = 1250 
 			velocity.y += 2000 * delta
+	#code to make the character bounce
 	else:
+		#more bounce when diving down
 		if is_diving :
-			velocity.y -= 1000
+			velocity.y -= hard_bounce_velocity
 			is_diving = false
+		#normal bounce 
 		else:
-			velocity.y -= 500
+			velocity.y -= bounce_velocity
 		is_bouncing = false
 
-
+	#input for diving
 	if Input.is_action_just_pressed("dive"):
 		is_diving = true
 
@@ -35,8 +47,8 @@ func _physics_process(delta):
 		is_diving = false
 		velocity.y = JUMP_VELOCITY
 
+
 	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction = Input.get_axis("left", "right")
 	if direction:
 		velocity.x = direction * SPEED
@@ -48,3 +60,17 @@ func _physics_process(delta):
 
 func bounce():
 	is_bouncing = true
+
+
+func camera_limit():
+	#make the camera only move up and not down
+	Global.score = highest_point / -20
+	if global_position.y < highest_point:
+		highest_point = global_position.y
+	$Camera2D.limit_bottom = highest_point + 600
+	#move the kill area
+	$"kill area".global_position.y = $Camera2D.limit_bottom - 420
+
+
+func _on_kill_area_body_entered(body):
+	body.queue_free()

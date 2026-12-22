@@ -7,7 +7,7 @@
 size = Vector2(124, 126)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qc24j"]
-size = Vector2(123, 3)
+size = Vector2(119.23105, 3)
 
 [node name="bounce" type="StaticBody2D" unique_id=2073506080]
 script = ExtResource("1_8tbmf")

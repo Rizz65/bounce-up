@@ -6,6 +6,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xepy2"]
 size = Vector2(62, 121)
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_xepy2"]
+
 [node name="player" type="CharacterBody2D" unique_id=1678579546]
 collision_layer = 3
 script = ExtResource("1_hjaqi")
@@ -17,3 +19,18 @@ texture = ExtResource("2_fvtld")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1714906713]
 position = Vector2(0, -1.5)
 shape = SubResource("RectangleShape2D_xepy2")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=432332100]
+zoom = Vector2(0.65, 0.65)
+limit_left = 0
+limit_right = 0
+position_smoothing_enabled = true
+
+[node name="kill area" type="Area2D" parent="." unique_id=436399149]
+top_level = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="kill area" unique_id=1813617327]
+position = Vector2(5, 504)
+shape = SubResource("WorldBoundaryShape2D_xepy2")
+
+[connection signal="body_entered" from="kill area" to="." method="_on_kill_area_body_entered"]

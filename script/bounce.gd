@@ -1,5 +1,7 @@
 extends StaticBody2D
 
+var local_tag:float
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -10,9 +12,14 @@ func _ready():
 func _process(delta):
 	pass
 
-
 func _on_area_2d_body_entered(body):
 	body.bounce()
+	if local_tag == Global.combo_tag:
+		Global.combo_count = 0
+	else:
+		Global.combo_tag = randf()
+		local_tag = Global.combo_tag
+		Global.combo_count += 1
 
 
 func _on_area_2d_body_exited(body):
