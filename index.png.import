@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kuievtdg22gy"
-path="res://.godot/imported/bounce-up.png-36d7af02a653f0187a4405f0e7400e75.ctex"
+uid="uid://h4ywert3ib61"
+path="res://.godot/imported/index.png-5122033cac747157decad52589e2295c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://bounce-up.png"
-dest_files=["res://.godot/imported/bounce-up.png-36d7af02a653f0187a4405f0e7400e75.ctex"]
+source_file="res://index.png"
+dest_files=["res://.godot/imported/index.png-5122033cac747157decad52589e2295c.ctex"]
 
 [params]
 
