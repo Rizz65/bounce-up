@@ -68,6 +68,6 @@ shape = SubResource("WorldBoundaryShape2D_xepy2")
 position = Vector2(886, -75)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="side border/StaticBody2D2" unique_id=1495071209]
-position = Vector2(17, 135)
+position = Vector2(300, 132)
 rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_xepy2")
