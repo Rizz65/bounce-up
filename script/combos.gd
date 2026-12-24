@@ -8,4 +8,9 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	text = "COMBOS:" + str(Global.combo_count)
+	if Global.combo_count == 0:
+		visible = false
+	else:
+		visible = true
+	
+	text = str(Global.combo_count)

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bu3qqdux5q8gp"]
+
+[ext_resource type="PackedScene" uid="uid://q10novy67fqh" path="res://scene/platforms/bounce.tscn" id="1_aa57y"]
+[ext_resource type="Script" uid="uid://cxxepnctk2ceb" path="res://script/platforms/explode.gd" id="2_eyf2h"]
+
+[node name="explode" unique_id=2073506080 instance=ExtResource("1_aa57y")]
+script = ExtResource("2_eyf2h")
+
+[node name="Icon" parent="." index="1" unique_id=663871487]
+rotation = -3.1311564

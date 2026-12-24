@@ -5,9 +5,12 @@ const SPEED = 450
 const JUMP_VELOCITY = -750
 var is_diving : bool = false
 var is_bouncing: bool = false
-const bounce_velocity = 800
-const hard_bounce_velocity = 1300
+var bounce_velocity : int
+var hard_bounce_velocity : int
 var highest_point
+var mult : float
+
+
 
 func _ready():
 	highest_point = global_position.y
@@ -15,6 +18,20 @@ func _ready():
 
 
 func _physics_process(delta):
+	
+	
+	if Global.combo_count == 0:
+		mult = 1
+	else:
+		mult = Global.combo_count * 0.3333
+	
+	if global_position.y < highest_point:
+		var distance = global_position.y - highest_point
+		Global.score += (distance / -100) * mult
+		
+	
+	
+	
 	camera_limit()
 	
 	
@@ -58,16 +75,19 @@ func _physics_process(delta):
 	move_and_slide()
 
 
-func bounce():
+
+#every platform could give the player diffrent velocity
+func bounce(v_normal:int,v_hard:int):
+	bounce_velocity = v_normal
+	hard_bounce_velocity = v_hard
 	is_bouncing = true
 
 
 func camera_limit():
 	#make the camera only move up and not down
-	Global.score = highest_point / -20
 	if global_position.y < highest_point:
 		highest_point = global_position.y
-	$Camera2D.limit_bottom = highest_point + 600
+	$Camera2D.limit_bottom = highest_point + 545
 	#move the kill area
 	$"kill area".global_position.y = $Camera2D.limit_bottom - 420
 

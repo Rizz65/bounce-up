@@ -3,24 +3,36 @@
 [ext_resource type="Script" uid="uid://bpu20ckj3u2bk" path="res://script/main.gd" id="1_4j5ol"]
 [ext_resource type="PackedScene" uid="uid://dqxcgaltid0s" path="res://scene/player.tscn" id="1_itxqv"]
 [ext_resource type="Texture2D" uid="uid://k4yam8yks3gr" path="res://icon.svg" id="2_v0l8b"]
-[ext_resource type="PackedScene" uid="uid://q10novy67fqh" path="res://scene/bounce.tscn" id="3_wp4xf"]
+[ext_resource type="PackedScene" uid="uid://q10novy67fqh" path="res://scene/platforms/bounce.tscn" id="3_wp4xf"]
 [ext_resource type="Script" uid="uid://k37yxcex8yas" path="res://script/score.gd" id="4_brvut"]
 [ext_resource type="Script" uid="uid://b74ddny8hh6sf" path="res://script/combos.gd" id="5_0ha60"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bto1d"]
 size = Vector2(275, 165)
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_xepy2"]
+
 [node name="main" type="Node2D" unique_id=275888741]
 script = ExtResource("1_4j5ol")
 
 [node name="player" parent="." unique_id=1678579546 instance=ExtResource("1_itxqv")]
-position = Vector2(-544, -72)
+position = Vector2(-540, -107)
+
+[node name="combos" type="Label" parent="player" unique_id=1522911126]
+offset_left = 38.00003
+offset_top = -28.999985
+offset_right = 78.00003
+offset_bottom = -5.9999847
+scale = Vector2(2.8, 2.8)
+tooltip_text = "COMBOS
+"
+script = ExtResource("5_0ha60")
 
 [node name="platforms" type="Node2D" parent="." unique_id=2125359358]
 position = Vector2(-677, -363)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="platforms" unique_id=157571059]
-position = Vector2(3, -100)
+position = Vector2(2, -129)
 
 [node name="Icon" type="Sprite2D" parent="platforms/StaticBody2D" unique_id=1165303402]
 position = Vector2(139.5, 545)
@@ -40,14 +52,22 @@ scale = Vector2(2.79, 2.79)
 text = "SCORE"
 script = ExtResource("4_brvut")
 
-[node name="combos" type="Label" parent="CanvasLayer" unique_id=1522911126]
-offset_top = 52.999996
-offset_right = 40.0
-offset_bottom = 76.0
-scale = Vector2(2.8, 2.8)
-tooltip_text = "COMBOS
-"
-script = ExtResource("5_0ha60")
-
 [node name="bounce" parent="." unique_id=2073506080 instance=ExtResource("3_wp4xf")]
 position = Vector2(-298, 64)
+
+[node name="side border" type="Node2D" parent="." unique_id=567537426]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="side border" unique_id=344524702]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="side border/StaticBody2D" unique_id=38110943]
+position = Vector2(-901, 116)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_xepy2")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="side border" unique_id=413169048]
+position = Vector2(886, -75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="side border/StaticBody2D2" unique_id=1495071209]
+position = Vector2(17, 135)
+rotation = -1.5707964
+shape = SubResource("WorldBoundaryShape2D_xepy2")

@@ -1,8 +1,15 @@
 extends Node2D
 
-@onready var bounce = preload("res://scene/bounce.tscn")
+
+#preload all of the platform
+@onready var bounce = preload("res://scene/platforms/bounce.tscn")
+@onready var explode = preload("res://scene/platforms/explode.tscn")
+
+
+
+
 var spawn_height = -350
-var spawn_margin = -350
+var spawn_margin = -370
 var last_x : float = -300
 
 # Called when the node enters the scene tree for the first time.
@@ -12,12 +19,24 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	
+	#run whn the player died
+	if $player == null:
+		get_tree().reload_current_scene()
+		Global.score =0
+		Global.combo_count = 0
+	
+	
 	if $platforms.get_child_count() < 5:
 		spawn_bounce()
 
 
 func spawn_bounce():
-	var spawn = bounce.instantiate()
+	#picking which platform to spawn
+	var platform = randomize_type()
+	
+	
+	var spawn = platform.instantiate()
 	$platforms.add_child(spawn)
 	spawn.global_position.y = spawn_height
 	
@@ -28,4 +47,14 @@ func spawn_bounce():
 		spawn.global_position.x = randf_range(last_x - 450,last_x + 450)
 	last_x = spawn.global_position.x
 	spawn_height += spawn_margin
+	
+
+func randomize_type():
+	var roll = randf()
+	if roll < 0.20:
+		return explode
+	elif roll < 1.0:
+		return bounce
+	
+	
 	
