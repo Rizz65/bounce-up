@@ -4,8 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://dqxcgaltid0s" path="res://scene/player.tscn" id="1_itxqv"]
 [ext_resource type="Texture2D" uid="uid://k4yam8yks3gr" path="res://icon.svg" id="2_v0l8b"]
 [ext_resource type="PackedScene" uid="uid://q10novy67fqh" path="res://scene/platforms/bounce.tscn" id="3_wp4xf"]
-[ext_resource type="Script" uid="uid://k37yxcex8yas" path="res://script/score.gd" id="4_brvut"]
-[ext_resource type="Script" uid="uid://b74ddny8hh6sf" path="res://script/combos.gd" id="5_0ha60"]
+[ext_resource type="Script" uid="uid://k37yxcex8yas" path="res://script/misc(UI)/score.gd" id="4_brvut"]
+[ext_resource type="Script" uid="uid://b74ddny8hh6sf" path="res://script/misc(UI)/combos.gd" id="5_0ha60"]
+[ext_resource type="Script" uid="uid://dqrxi0f13mlar" path="res://script/misc(UI)/power_up.gd" id="7_of57s"]
+[ext_resource type="PackedScene" uid="uid://idhhfiope36w" path="res://scene/power ups/double_jump.tscn" id="8_of57s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bto1d"]
 size = Vector2(275, 165)
@@ -31,6 +33,9 @@ script = ExtResource("5_0ha60")
 [node name="platforms" type="Node2D" parent="." unique_id=2125359358]
 position = Vector2(-677, -363)
 
+[node name="bounce" parent="platforms" unique_id=2073506080 instance=ExtResource("3_wp4xf")]
+position = Vector2(379, 427)
+
 [node name="StaticBody2D" type="StaticBody2D" parent="platforms" unique_id=157571059]
 position = Vector2(2, -129)
 
@@ -52,8 +57,12 @@ scale = Vector2(2.79, 2.79)
 text = "SCORE"
 script = ExtResource("4_brvut")
 
-[node name="bounce" parent="." unique_id=2073506080 instance=ExtResource("3_wp4xf")]
-position = Vector2(-298, 64)
+[node name="power up" type="Label" parent="CanvasLayer" unique_id=427223311]
+offset_top = 54.0
+offset_right = 51.25448
+offset_bottom = 77.0
+scale = Vector2(2.79, 2.79)
+script = ExtResource("7_of57s")
 
 [node name="side border" type="Node2D" parent="." unique_id=567537426]
 
@@ -72,3 +81,6 @@ position = Vector2(886, -75)
 position = Vector2(300, 132)
 rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_xepy2")
+
+[node name="double jump" parent="." unique_id=1340866279 instance=ExtResource("8_of57s")]
+position = Vector2(-442, -96)

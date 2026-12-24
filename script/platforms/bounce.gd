@@ -13,7 +13,7 @@ func _process(delta):
 	pass
 
 func _on_area_2d_body_entered(body):
-	body.bounce(800,1300)
+	body.bounce(900,1300)
 	
 	
 	

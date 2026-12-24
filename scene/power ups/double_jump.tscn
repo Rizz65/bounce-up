@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://idhhfiope36w"]
+
+[ext_resource type="PackedScene" uid="uid://b416x2meks6wt" path="res://scene/power ups/power_up.tscn" id="1_sjqt5"]
+[ext_resource type="Script" uid="uid://cd78jpcbkkri7" path="res://script/power ups/double_jump.gd" id="2_fagdg"]
+
+[node name="double jump" unique_id=1340866279 instance=ExtResource("1_sjqt5")]
+script = ExtResource("2_fagdg")

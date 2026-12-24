@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b416x2meks6wt"]
+
+[ext_resource type="Texture2D" uid="uid://k4yam8yks3gr" path="res://icon.svg" id="1_4y0xk"]
+[ext_resource type="Script" uid="uid://dp0wty7nmaxde" path="res://script/power ups/power_up.gd" id="1_pfbxi"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xepy2"]
+radius = 64.195015
+
+[node name="power up" type="Area2D" unique_id=1340866279]
+scale = Vector2(0.75, 0.75)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_pfbxi")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=319117200]
+texture = ExtResource("1_4y0xk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1463405081]
+shape = SubResource("CircleShape2D_xepy2")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -4,6 +4,9 @@ extends Node
 var score:float
 var combo_count:int
 var combo_tag:float = 100
+var current_power_up : String
+
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready():

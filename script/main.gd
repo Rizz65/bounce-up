@@ -5,7 +5,8 @@ extends Node2D
 @onready var bounce = preload("res://scene/platforms/bounce.tscn")
 @onready var explode = preload("res://scene/platforms/explode.tscn")
 
-
+#preload the power ups
+@onready var double_j = preload("res://scene/power ups/double_jump.tscn")
 
 
 var spawn_height = -350
@@ -25,6 +26,7 @@ func _process(delta):
 		get_tree().reload_current_scene()
 		Global.score =0
 		Global.combo_count = 0
+		Global.current_power_up = ""
 	
 	
 	if $platforms.get_child_count() < 5:
@@ -32,9 +34,8 @@ func _process(delta):
 
 
 func spawn_bounce():
-	#picking which platform to spawn
+	#picking which type of platform to spawn
 	var platform = randomize_type()
-	
 	
 	var spawn = platform.instantiate()
 	$platforms.add_child(spawn)
@@ -48,7 +49,16 @@ func spawn_bounce():
 	last_x = spawn.global_position.x
 	spawn_height += spawn_margin
 	
+	#spawn power up
+	if randf() < 0.16:
+		var power = double_j.instantiate()
+		spawn.add_child(power)
+		power.global_position.y -= 150
+		
+	
+	
 
+#get randomize platform type
 func randomize_type():
 	var roll = randf()
 	if roll < 0.20:

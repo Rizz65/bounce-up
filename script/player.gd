@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
 
-const SPEED = 450
-const JUMP_VELOCITY = -750
+const SPEED = 500
+const JUMP_VELOCITY = -1000
 var is_diving : bool = false
 var is_bouncing: bool = false
 var bounce_velocity : int
@@ -19,19 +19,8 @@ func _ready():
 
 func _physics_process(delta):
 	
-	
-	if Global.combo_count == 0:
-		mult = 1
-	else:
-		mult = Global.combo_count * 0.3333
-	
-	if global_position.y < highest_point:
-		var distance = global_position.y - highest_point
-		Global.score += (distance / -100) * mult
-		
-	
-	
-	
+	#update score and move the lower kill area under the camera
+	count_score()
 	camera_limit()
 	
 	
@@ -44,7 +33,8 @@ func _physics_process(delta):
 			velocity.y += 2000 * delta
 	#code to make the character bounce
 	else:
-		#more bounce when diving down
+		#the velocity for the bounce is provided by the platform
+		#higher bounce when diving down
 		if is_diving :
 			velocity.y -= hard_bounce_velocity
 			is_diving = false
@@ -63,6 +53,10 @@ func _physics_process(delta):
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		is_diving = false
 		velocity.y = JUMP_VELOCITY
+	#check if the player have the doublejump power up
+	elif Input.is_action_just_pressed("jump") and Global.current_power_up == "double":
+		velocity.y = JUMP_VELOCITY - 150
+		Global.current_power_up = ""
 
 
 	# Get the input direction and handle the movement/deceleration.
@@ -82,7 +76,6 @@ func bounce(v_normal:int,v_hard:int):
 	hard_bounce_velocity = v_hard
 	is_bouncing = true
 
-
 func camera_limit():
 	#make the camera only move up and not down
 	if global_position.y < highest_point:
@@ -91,6 +84,17 @@ func camera_limit():
 	#move the kill area
 	$"kill area".global_position.y = $Camera2D.limit_bottom - 420
 
+func count_score():
+	#turn the combo into mult
+	if Global.combo_count == 0:
+		mult = 1
+	else:
+		mult = Global.combo_count * 0.3333
+	
+	#multiply the distance gained with mult
+	if global_position.y < highest_point:
+		var distance = global_position.y - highest_point
+		Global.score += (distance / -100) * mult
 
 func _on_kill_area_body_entered(body):
 	body.queue_free()
