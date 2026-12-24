@@ -43,7 +43,7 @@ func spawn_bounce():
 	
 	#get x pos
 	spawn.global_position.x = randf_range(last_x - 450,last_x + 450)
-	while spawn.global_position.x > 860 or spawn.global_position.x < -860:
+	while spawn.global_position.x > 1100 or spawn.global_position.x < -1100:
 		spawn.global_position.x = randf_range(last_x - 450,last_x + 450)
 	last_x = spawn.global_position.x
 	spawn_height += spawn_margin

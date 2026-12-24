@@ -16,7 +16,7 @@ size = Vector2(275, 165)
 script = ExtResource("1_4j5ol")
 
 [node name="player" parent="." unique_id=1678579546 instance=ExtResource("1_itxqv")]
-position = Vector2(-540, -107)
+position = Vector2(-623, -98)
 
 [node name="combos" type="Label" parent="player" unique_id=1522911126]
 offset_left = 38.00003
@@ -58,6 +58,7 @@ position = Vector2(-298, 64)
 [node name="side border" type="Node2D" parent="." unique_id=567537426]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="side border" unique_id=344524702]
+position = Vector2(-276, -24)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="side border/StaticBody2D" unique_id=38110943]
 position = Vector2(-901, 116)
