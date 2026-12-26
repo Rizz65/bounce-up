@@ -1,14 +1,20 @@
 extends CharacterBody2D
 
-
+#number
 const SPEED = 500
 const JUMP_VELOCITY = -1000
-var is_diving : bool = false
-var is_bouncing: bool = false
 var bounce_velocity : int
 var hard_bounce_velocity : int
 var highest_point
 var mult : float
+#bool
+var is_diving : bool = false
+var is_bouncing: bool = false
+#is using power up
+var using_bubble: bool = false
+var using_rocket: bool = false
+#power up duration
+var bubble_duration : float = 4.0
 
 
 
@@ -23,25 +29,39 @@ func _physics_process(delta):
 	count_score()
 	camera_limit()
 	
-	
-	#gravity and bounces
-	if is_bouncing == false:
-		#gravity
-		if not is_on_floor():
-			if is_diving == true:
-				velocity.y = 1250 
-			velocity.y += 2000 * delta
-	#code to make the character bounce
-	else:
-		#the velocity for the bounce is provided by the platform
-		#higher bounce when diving down
-		if is_diving :
-			velocity.y -= hard_bounce_velocity
-			is_diving = false
-		#normal bounce 
+	#override y processing if using bubble and rocket power up
+	if not using_bubble:
+		
+		#gravity and bounces
+		if is_bouncing == false:
+			#gravity
+			if not is_on_floor():
+				if is_diving == true:
+					velocity.y = 1250 
+				velocity.y += 2000 * delta
+		#code to make the character bounce
 		else:
-			velocity.y -= bounce_velocity
-		is_bouncing = false
+			#the velocity for the bounce is provided by the platform
+			#higher bounce when diving down
+			if is_diving :
+				velocity.y -= hard_bounce_velocity
+				is_diving = false
+			#normal bounce 
+			else:
+				velocity.y -= bounce_velocity
+			is_bouncing = false
+	
+	#when plaayer using bubble
+	elif using_bubble == true:
+		#make player go up,can be canceled by jumping again
+		velocity.y = -1600
+		collision_mask = 0 
+		collision_layer = 0
+		if Input.is_action_just_pressed("jump"):
+			using_bubble = false
+			set_collision_layer_value(1,true)
+			set_collision_layer_value(2,true)
+			set_collision_mask_value(1,true)
 
 	#input for diving
 	if Input.is_action_just_pressed("dive"):
@@ -53,10 +73,12 @@ func _physics_process(delta):
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		is_diving = false
 		velocity.y = JUMP_VELOCITY
-	#check if the player have the doublejump power up
+	#check if the player have power up 
+	#
 	elif Input.is_action_just_pressed("jump") and Global.current_power_up == "double":
-		velocity.y = JUMP_VELOCITY - 150
-		Global.current_power_up = ""
+		double_jump()
+	elif Input.is_action_just_pressed("jump") and Global.current_power_up == "bubble":
+		use_bubble()
 
 
 	# Get the input direction and handle the movement/deceleration.
@@ -69,6 +91,19 @@ func _physics_process(delta):
 	move_and_slide()
 
 
+#power up functions
+func double_jump():
+	is_diving = false
+	velocity.y = JUMP_VELOCITY - 150
+	Global.current_power_up = ""
+
+func use_bubble():
+	using_bubble = true
+	$"power up timer".wait_time = bubble_duration
+	$"power up timer".start()
+	Global.current_power_up = ""
+
+
 
 #every platform could give the player diffrent velocity
 func bounce(v_normal:int,v_hard:int):
@@ -76,14 +111,15 @@ func bounce(v_normal:int,v_hard:int):
 	hard_bounce_velocity = v_hard
 	is_bouncing = true
 
+#make the camera only move up and not down,and move the kill area up
 func camera_limit():
-	#make the camera only move up and not down
 	if global_position.y < highest_point:
 		highest_point = global_position.y
 	$Camera2D.limit_bottom = highest_point + 545
 	#move the kill area
 	$"kill area".global_position.y = $Camera2D.limit_bottom - 420
 
+#process score and mult
 func count_score():
 	#turn the combo into mult
 	if Global.combo_count == 0:
@@ -96,5 +132,12 @@ func count_score():
 		var distance = global_position.y - highest_point
 		Global.score += (distance / -100) * mult
 
+#signals
 func _on_kill_area_body_entered(body):
 	body.queue_free()
+
+func _on_power_up_timer_timeout():
+	using_bubble = false
+	set_collision_layer_value(1,true)
+	set_collision_layer_value(2,true)
+	set_collision_mask_value(1,true)

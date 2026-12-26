@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://clcx25jy5586k"]
+
+[ext_resource type="PackedScene" uid="uid://b416x2meks6wt" path="res://scene/power ups/power_up.tscn" id="1_pp85i"]
+[ext_resource type="Script" uid="uid://cuhv34ae7ij6r" path="res://script/power ups/bubble.gd" id="2_fhhr8"]
+
+[node name="bubble" unique_id=1340866279 instance=ExtResource("1_pp85i")]
+script = ExtResource("2_fhhr8")

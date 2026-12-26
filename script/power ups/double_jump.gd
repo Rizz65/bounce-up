@@ -14,6 +14,7 @@ func _process(delta):
 
 func _on_body_entered(body):
 	player = body
-	Global.current_power_up = "double"
+	if Global.current_power_up == "":
+		Global.current_power_up = "double"
 	
 	queue_free()

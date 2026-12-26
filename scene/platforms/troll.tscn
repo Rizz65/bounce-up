@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://6w5uc5mbncuq"]
+
+[ext_resource type="PackedScene" uid="uid://q10novy67fqh" path="res://scene/platforms/bounce.tscn" id="1_rof68"]
+[ext_resource type="Script" uid="uid://kymei24aylmu" path="res://script/platforms/troll.gd" id="2_8kghc"]
+[ext_resource type="Texture2D" uid="uid://k4yam8yks3gr" path="res://icon.svg" id="3_llps2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_leval"]
+atlas = ExtResource("3_llps2")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nyk0t"]
+atlas = ExtResource("3_llps2")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xepy2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_leval")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nyk0t")
+}],
+"loop": 1,
+"name": &"state",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xepy2"]
+size = Vector2(169, 166.69664)
+
+[node name="troll" unique_id=2073506080 groups=["is troll"] instance=ExtResource("1_rof68")]
+script = ExtResource("2_8kghc")
+
+[node name="Icon" parent="." index="1" unique_id=663871487]
+visible = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="3" unique_id=1692845876]
+scale = Vector2(3.8335047, 3.8335047)
+sprite_frames = SubResource("SpriteFrames_xepy2")
+animation = &"state"
+
+[node name="troll area" type="Area2D" parent="." index="4" unique_id=1754960847]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="troll area" index="0" unique_id=1524348686]
+position = Vector2(0, -9.536743e-07)
+shape = SubResource("RectangleShape2D_xepy2")
+
+[connection signal="body_entered" from="troll area" to="." method="_on_troll_area_body_entered"]

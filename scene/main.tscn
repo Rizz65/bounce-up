@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://b74ddny8hh6sf" path="res://script/misc(UI)/combos.gd" id="5_0ha60"]
 [ext_resource type="Script" uid="uid://dqrxi0f13mlar" path="res://script/misc(UI)/power_up.gd" id="7_of57s"]
 [ext_resource type="PackedScene" uid="uid://idhhfiope36w" path="res://scene/power ups/double_jump.tscn" id="8_of57s"]
+[ext_resource type="PackedScene" uid="uid://clcx25jy5586k" path="res://scene/power ups/bubble.tscn" id="9_b5f6u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bto1d"]
 size = Vector2(275, 165)
@@ -18,7 +19,8 @@ size = Vector2(275, 165)
 script = ExtResource("1_4j5ol")
 
 [node name="player" parent="." unique_id=1678579546 instance=ExtResource("1_itxqv")]
-position = Vector2(-623, -98)
+z_index = 1
+position = Vector2(-623, -131)
 
 [node name="combos" type="Label" parent="player" unique_id=1522911126]
 offset_left = 38.00003
@@ -84,3 +86,6 @@ shape = SubResource("WorldBoundaryShape2D_xepy2")
 
 [node name="double jump" parent="." unique_id=1340866279 instance=ExtResource("8_of57s")]
 position = Vector2(-442, -96)
+
+[node name="bubble" parent="." unique_id=541272127 instance=ExtResource("9_b5f6u")]
+position = Vector2(-653, -251)
