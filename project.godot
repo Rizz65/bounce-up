@@ -21,6 +21,7 @@ Global="*uid://oymem2akml8l"
 
 [display]
 
+window/size/mode=3
 window/stretch/mode="canvas_items"
 
 [editor_plugins]
