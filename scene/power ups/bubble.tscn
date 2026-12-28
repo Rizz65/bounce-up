@@ -5,3 +5,6 @@
 
 [node name="bubble" unique_id=1340866279 instance=ExtResource("1_pp85i")]
 script = ExtResource("2_fhhr8")
+
+[node name="Icon" parent="." index="0" unique_id=319117200]
+rotation = 0.75777775

@@ -5,7 +5,7 @@ var score:float
 var combo_count:int
 var combo_tag:float = 100
 var current_power_up : String
-
+var high_score :int 
 
 
 # Called when the node enters the scene tree for the first time.

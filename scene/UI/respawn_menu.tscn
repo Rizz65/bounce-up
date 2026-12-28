@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c5ga2vgp5x67o"]
+
+[ext_resource type="Script" uid="uid://bioy6vaulhbdd" path="res://script/respawn_menu.gd" id="1_qinid"]
+
+[node name="respawn menu" type="Control" unique_id=912451642]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qinid")
+
+[node name="respawn button" type="Button" parent="." unique_id=397804367]
+layout_mode = 0
+offset_left = 482.0
+offset_top = 416.0
+offset_right = 567.0
+offset_bottom = 447.0
+scale = Vector2(2, 2)
+text = "RESPAWN"
+
+[node name="score" type="Label" parent="." unique_id=1564045441]
+layout_mode = 0
+offset_left = 442.0
+offset_top = 242.99998
+offset_right = 493.0
+offset_bottom = 266.0
+scale = Vector2(2.5, 2.5)
+text = "SCORE"
+
+[node name="high score" type="Label" parent="." unique_id=648483963]
+layout_mode = 0
+offset_left = 399.00003
+offset_top = 304.0
+offset_right = 495.00003
+offset_bottom = 327.0
+scale = Vector2(2.5, 2.5)
+text = "HIGH SCORE"
+
+[connection signal="pressed" from="respawn button" to="." method="_on_respawn_button_pressed"]

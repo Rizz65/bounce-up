@@ -8,6 +8,44 @@ size = Vector2(62, 121)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_xepy2"]
 
+[sub_resource type="Animation" id="Animation_hjaqi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_fvtld"]
+resource_name = "fade"
+length = 0.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 0.46666667, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0.80083805)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ct4mp"]
+_data = {
+&"RESET": SubResource("Animation_hjaqi"),
+&"fade": SubResource("Animation_fvtld")
+}
+
 [node name="player" type="CharacterBody2D" unique_id=1678579546]
 collision_layer = 3
 script = ExtResource("1_hjaqi")
@@ -28,6 +66,7 @@ position_smoothing_enabled = true
 
 [node name="kill area" type="Area2D" parent="." unique_id=436399149]
 top_level = true
+position = Vector2(-2, 146)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="kill area" unique_id=1813617327]
 position = Vector2(5, 504)
@@ -35,6 +74,15 @@ shape = SubResource("WorldBoundaryShape2D_xepy2")
 
 [node name="power up timer" type="Timer" parent="." unique_id=177575743]
 one_shot = true
+
+[node name="bubble sprite" type="Sprite2D" parent="." unique_id=1420588156]
+visible = false
+position = Vector2(1, 1)
+scale = Vector2(1.1953125, 1.2734375)
+texture = ExtResource("2_fvtld")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="bubble sprite" unique_id=627677647]
+libraries/ = SubResource("AnimationLibrary_ct4mp")
 
 [connection signal="body_entered" from="kill area" to="." method="_on_kill_area_body_entered"]
 [connection signal="timeout" from="power up timer" to="." method="_on_power_up_timer_timeout"]

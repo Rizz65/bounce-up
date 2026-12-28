@@ -10,6 +10,10 @@ extends Node2D
 @onready var double_j = preload("res://scene/power ups/double_jump.tscn")
 @onready var bubble = preload("res://scene/power ups/bubble.tscn")
 
+#preload menu
+@export var respawn_scene = "res://scene/UI/respawn_menu.tscn"
+
+
 
 var spawn_height = -350
 var spawn_margin = -370
@@ -24,12 +28,11 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	
-	#run whn the player died
+	#run when the player died
 	if $player == null:
-		get_tree().reload_current_scene()
-		Global.score =0
-		Global.combo_count = 0
-		Global.current_power_up = ""
+		get_tree().change_scene_to_file(respawn_scene)
+	
+	
 	
 	#spawn more platform if there is less than 5
 	if $platforms.get_child_count() < 5:
@@ -53,13 +56,12 @@ func spawn_bounce():
 	spawn_height += spawn_margin
 	
 	#spawn power up
-	if randf() < 0.16:
+	if randf() < 0.20:
 		var power = randomize_power().instantiate()
 		spawn.add_child(power)
 		power.global_position.y -= 150
-		
-	
-	
+
+
 
 #get randomize platform type
 func randomize_type():
@@ -71,9 +73,10 @@ func randomize_type():
 	elif roll < 1.0:
 		return bounce
 
+#randomize power up
 func randomize_power():
 	var roll = randf()
-	if roll < 0.5:
+	if roll < 0.20:
 		return bubble
 	else:
 		return double_j

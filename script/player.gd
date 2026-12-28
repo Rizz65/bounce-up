@@ -12,7 +12,6 @@ var is_diving : bool = false
 var is_bouncing: bool = false
 #is using power up
 var using_bubble: bool = false
-var using_rocket: bool = false
 #power up duration
 var bubble_duration : float = 4.0
 
@@ -29,7 +28,7 @@ func _physics_process(delta):
 	count_score()
 	camera_limit()
 	
-	#override y processing if using bubble and rocket power up
+	#override y processing if using bubble power up
 	if not using_bubble:
 		
 		#gravity and bounces
@@ -53,15 +52,23 @@ func _physics_process(delta):
 	
 	#when plaayer using bubble
 	elif using_bubble == true:
-		#make player go up,can be canceled by jumping again
-		velocity.y = -1600
-		collision_mask = 0 
+		#make player go up,and delete the player's collision
+		velocity.y = -2000
+		collision_mask = 0
 		collision_layer = 0
+		set_collision_layer_value(5,true)
+		set_collision_mask_value(5,true)
+		#if pressing jump(space),while power up still active turn it off,give back collision,and reset bubble sprite
 		if Input.is_action_just_pressed("jump"):
 			using_bubble = false
 			set_collision_layer_value(1,true)
 			set_collision_layer_value(2,true)
 			set_collision_mask_value(1,true)
+			$"bubble sprite".visible = false
+			$"bubble sprite/AnimationPlayer".stop()
+	
+
+
 
 	#input for diving
 	if Input.is_action_just_pressed("dive"):
@@ -73,8 +80,7 @@ func _physics_process(delta):
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		is_diving = false
 		velocity.y = JUMP_VELOCITY
-	#check if the player have power up 
-	#
+	#check if the player have power up,and use that power up
 	elif Input.is_action_just_pressed("jump") and Global.current_power_up == "double":
 		double_jump()
 	elif Input.is_action_just_pressed("jump") and Global.current_power_up == "bubble":
@@ -98,10 +104,18 @@ func double_jump():
 	Global.current_power_up = ""
 
 func use_bubble():
+	
 	using_bubble = true
+	#make bubble sprite visible,start the power up timer
+	$"bubble sprite".visible = true
 	$"power up timer".wait_time = bubble_duration
 	$"power up timer".start()
+	#reset power up
 	Global.current_power_up = ""
+	#wait to play bubble fading effect
+	await get_tree().create_timer(bubble_duration - 1.5).timeout
+	$"bubble sprite/AnimationPlayer".play("fade")
+
 
 
 
@@ -137,7 +151,11 @@ func _on_kill_area_body_entered(body):
 	body.queue_free()
 
 func _on_power_up_timer_timeout():
+	
 	using_bubble = false
+	#make the bubble sprite invisible,stop the fading animation,and return player's collision
+	$"bubble sprite".visible = false
+	$"bubble sprite/AnimationPlayer".stop()
 	set_collision_layer_value(1,true)
 	set_collision_layer_value(2,true)
 	set_collision_mask_value(1,true)
