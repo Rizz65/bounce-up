@@ -13,9 +13,15 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	pass
+	#respwawn with space key
+	if Input.is_action_just_pressed("jump"):
+		get_tree().change_scene_to_file(main_scene)
+		Global.score =0
+		Global.combo_count = 0
+		Global.current_power_up = ""
 
 
+#respawn button
 func _on_respawn_button_pressed():
 	get_tree().change_scene_to_file(main_scene)
 	Global.score =0

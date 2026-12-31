@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://belimwaf1wbtk" path="res://script/player.gd" id="1_hjaqi"]
 [ext_resource type="Texture2D" uid="uid://k4yam8yks3gr" path="res://icon.svg" id="2_fvtld"]
+[ext_resource type="Script" uid="uid://b74ddny8hh6sf" path="res://script/misc(UI)/combos.gd" id="3_fvtld"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xepy2"]
 size = Vector2(62, 121)
@@ -83,6 +84,16 @@ texture = ExtResource("2_fvtld")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="bubble sprite" unique_id=627677647]
 libraries/ = SubResource("AnimationLibrary_ct4mp")
+
+[node name="combos" type="Label" parent="." unique_id=1186756381]
+offset_left = 38.00003
+offset_top = -28.999985
+offset_right = 78.00003
+offset_bottom = -5.9999847
+scale = Vector2(2.8, 2.8)
+tooltip_text = "COMBOS
+"
+script = ExtResource("3_fvtld")
 
 [connection signal="body_entered" from="kill area" to="." method="_on_kill_area_body_entered"]
 [connection signal="timeout" from="power up timer" to="." method="_on_power_up_timer_timeout"]

@@ -13,4 +13,4 @@ func _process(delta):
 	else:
 		visible = true
 	
-	text = str(Global.combo_count)
+	text = 'X' + str(Global.combo_count)

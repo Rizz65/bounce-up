@@ -5,10 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://k4yam8yks3gr" path="res://icon.svg" id="2_v0l8b"]
 [ext_resource type="PackedScene" uid="uid://q10novy67fqh" path="res://scene/platforms/bounce.tscn" id="3_wp4xf"]
 [ext_resource type="Script" uid="uid://k37yxcex8yas" path="res://script/misc(UI)/score.gd" id="4_brvut"]
-[ext_resource type="Script" uid="uid://b74ddny8hh6sf" path="res://script/misc(UI)/combos.gd" id="5_0ha60"]
+[ext_resource type="Script" uid="uid://dhhgb3dj8nch1" path="res://script/misc(UI)/high.gd" id="6_b5f6u"]
 [ext_resource type="Script" uid="uid://dqrxi0f13mlar" path="res://script/misc(UI)/power_up.gd" id="7_of57s"]
-[ext_resource type="PackedScene" uid="uid://idhhfiope36w" path="res://scene/power ups/double_jump.tscn" id="8_of57s"]
-[ext_resource type="PackedScene" uid="uid://clcx25jy5586k" path="res://scene/power ups/bubble.tscn" id="9_b5f6u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bto1d"]
 size = Vector2(275, 111.79922)
@@ -21,16 +19,6 @@ script = ExtResource("1_4j5ol")
 [node name="player" parent="." unique_id=1678579546 instance=ExtResource("1_itxqv")]
 z_index = 1
 position = Vector2(-623, -131)
-
-[node name="combos" type="Label" parent="player" unique_id=1522911126]
-offset_left = 38.00003
-offset_top = -28.999985
-offset_right = 78.00003
-offset_bottom = -5.9999847
-scale = Vector2(2.8, 2.8)
-tooltip_text = "COMBOS
-"
-script = ExtResource("5_0ha60")
 
 [node name="platforms" type="Node2D" parent="." unique_id=2125359358]
 position = Vector2(-677, -363)
@@ -60,11 +48,21 @@ scale = Vector2(2.79, 2.79)
 text = "SCORE"
 script = ExtResource("4_brvut")
 
-[node name="power up" type="Label" parent="CanvasLayer" unique_id=427223311]
-offset_top = 54.0
-offset_right = 51.25448
-offset_bottom = 77.0
+[node name="high" type="Label" parent="CanvasLayer" unique_id=735012500]
+offset_top = 50.0
+offset_right = 41.0
+offset_bottom = 73.0
 scale = Vector2(2.79, 2.79)
+text = "HIGH"
+script = ExtResource("6_b5f6u")
+
+[node name="power up" type="Label" parent="CanvasLayer" unique_id=427223311]
+offset_left = -1.0
+offset_top = 107.0
+offset_right = 50.25448
+offset_bottom = 130.0
+scale = Vector2(2.79, 2.79)
+text = "power"
 script = ExtResource("7_of57s")
 
 [node name="side border" type="Node2D" parent="." unique_id=567537426]
@@ -88,9 +86,3 @@ collision_mask = 17
 position = Vector2(413, 157)
 rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_xepy2")
-
-[node name="double jump" parent="." unique_id=1340866279 instance=ExtResource("8_of57s")]
-position = Vector2(-790.00006, -238)
-
-[node name="bubble" parent="." unique_id=541272127 instance=ExtResource("9_b5f6u")]
-position = Vector2(-936, -226)

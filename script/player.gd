@@ -139,7 +139,7 @@ func count_score():
 	if Global.combo_count == 0:
 		mult = 1
 	else:
-		mult = Global.combo_count * 0.3333
+		mult = Global.combo_count * 0.25
 	
 	#multiply the distance gained with mult
 	if global_position.y < highest_point:
