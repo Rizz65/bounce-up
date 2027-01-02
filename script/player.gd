@@ -1,19 +1,24 @@
 extends CharacterBody2D
 
-#number
+#speed n velocity
 const SPEED = 500
 const JUMP_VELOCITY = -1000
 var bounce_velocity : int
 var hard_bounce_velocity : int
+#idk what to call these
 var highest_point
 var mult : float
-#bool
+var bubble_duration : float = 4.0
+#margin between the highest point to the kill area
+const kill_area_y : float = 350
+#margin between highest point and camera's bottom limit
+const camera_bottom:float = 675
+#bools
 var is_diving : bool = false
 var is_bouncing: bool = false
-#is using power up
 var using_bubble: bool = false
-#power up duration
-var bubble_duration : float = 4.0
+
+
 
 
 
@@ -91,6 +96,13 @@ func _physics_process(delta):
 	var direction = Input.get_axis("left", "right")
 	if direction:
 		velocity.x = direction * SPEED
+		
+		#flip sprite
+		if direction < 0:
+			$"player sprite".flip_h = true
+		else:
+			$"player sprite".flip_h = false
+	
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
@@ -123,15 +135,17 @@ func use_bubble():
 func bounce(v_normal:int,v_hard:int):
 	bounce_velocity = v_normal
 	hard_bounce_velocity = v_hard
+	
+	$"player sprite".play("bounce")
 	is_bouncing = true
 
 #make the camera only move up and not down,and move the kill area up
 func camera_limit():
 	if global_position.y < highest_point:
 		highest_point = global_position.y
-	$Camera2D.limit_bottom = highest_point + 545
+	$Camera2D.limit_bottom = highest_point + camera_bottom
 	#move the kill area
-	$"kill area".global_position.y = $Camera2D.limit_bottom - 420
+	$"kill area".global_position.y = $Camera2D.limit_bottom - kill_area_y
 
 #process score and mult
 func count_score():

@@ -4,6 +4,7 @@ extends Node
 var score:float
 var combo_count:int
 var combo_tag:float = 100
+var combo_tag_sec:float = 200
 var current_power_up : String
 var high_score :int 
 

@@ -7,7 +7,7 @@
 size = Vector2(124, 126)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qc24j"]
-size = Vector2(119.23105, 3)
+size = Vector2(119.23105, 0.64780426)
 
 [node name="bounce" type="StaticBody2D" unique_id=2073506080]
 scale = Vector2(1, 0.98982203)
@@ -24,7 +24,7 @@ texture = ExtResource("2_y24cc")
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=764462335]
-position = Vector2(1, -64.5)
+position = Vector2(1, -63.323902)
 scale = Vector2(1.0399976, 1)
 shape = SubResource("RectangleShape2D_qc24j")
 
